@@ -1,0 +1,42 @@
+{
+  "name": "hawlerai-desktop",
+  "productName": "HawlerAI",
+  "version": "1.0.0",
+  "description": "HawlerAI – AI assistant in your own language",
+  "author": "HawlerAI",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.hawlerai.desktop",
+    "productName": "HawlerAI",
+    "files": [
+      "main.js",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "artifactName": "HawlerAI-Setup.exe",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HawlerAI",
+      "uninstallDisplayName": "HawlerAI"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}
