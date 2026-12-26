@@ -1,14 +1,14 @@
 {
   "name": "hawlerai-desktop",
   "productName": "HawlerAI",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "HawlerAI – AI assistant in your own language",
   "author": "HawlerAI",
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "com.hawlerai.desktop",
@@ -33,10 +33,18 @@
       "createStartMenuShortcut": true,
       "shortcutName": "HawlerAI",
       "uninstallDisplayName": "HawlerAI"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "softkurd",
+      "repo": "hawlerai-desktop"
     }
   },
   "devDependencies": {
-    "electron": "^45.6.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

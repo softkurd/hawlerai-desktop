@@ -1,7 +1,7 @@
 // HawlerAI for Windows: a desktop window around hawlerai.com (like the Claude app).
 // Sign-in (Clerk, Google) stays inside the app; other links open in the normal
 // browser. The window remembers its size and place, and only one copy runs at a time.
-const { app, BrowserWindow, shell, session, nativeTheme } = require("electron");
+const { app, BrowserWindow, shell, session, nativeTheme, Menu } = require("electron");
 
 // Dark Windows title bar, like the rest of HawlerAI
 nativeTheme.themeSource = "dark";
@@ -30,6 +30,28 @@ function saveBounds(win) {
 }
 
 let win = null;
+
+// Automatic updates: a new version on GitHub (softkurd/hawlerai-desktop) is downloaded
+// in the background and installed when the app closes. Without internet nothing happens.
+function startUpdates() {
+  if (!app.isPackaged) return;
+  const { autoUpdater } = require("electron-updater");
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on("error", (e) => console.error("Update:", e?.message ?? e));
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  check();
+  setInterval(check, 4 * 60 * 60 * 1000);
+}
+
+// Menu words in the computer language
+function menuText() {
+  const l = app.getLocale().toLowerCase();
+  if (l.startsWith("sv")) return { cut: "Klipp ut", copy: "Kopiera", paste: "Klistra in", all: "Markera allt" };
+  if (l.startsWith("ar")) return { cut: "قص", copy: "نسخ", paste: "لصق", all: "تحديد الكل" };
+  if (l.startsWith("ckb") || l.startsWith("ku")) return { cut: "بڕین", copy: "کۆپی", paste: "لکاندن", all: "هەمووی دیاری بکە" };
+  return { cut: "Cut", copy: "Copy", paste: "Paste", all: "Select all" };
+}
 
 function createWindow() {
   const b = loadBounds();
@@ -70,6 +92,21 @@ function createWindow() {
     }
   });
 
+  // Right-click menu: copy, paste, select all (+ spelling suggestions)
+  win.webContents.on("context-menu", (_e, p) => {
+    const t = menuText();
+    const items = [];
+    for (const w of p.dictionarySuggestions || []) {
+      items.push({ label: w, click: () => win.webContents.replaceMisspelling(w) });
+    }
+    if (items.length) items.push({ type: "separator" });
+    if (p.isEditable) items.push({ label: t.cut, role: "cut", enabled: p.editFlags.canCut });
+    if (p.selectionText || p.isEditable) items.push({ label: t.copy, role: "copy", enabled: p.editFlags.canCopy });
+    if (p.isEditable) items.push({ label: t.paste, role: "paste", enabled: p.editFlags.canPaste });
+    items.push({ label: t.all, role: "selectAll" });
+    Menu.buildFromTemplate(items).popup({ window: win });
+  });
+
   win.on("close", () => saveBounds(win));
   win.on("closed", () => (win = null));
 }
@@ -91,6 +128,7 @@ if (!app.requestSingleInstanceLock()) {
       callback(ok && ["media", "notifications", "clipboard-sanitized-write", "clipboard-read"].includes(permission));
     });
     createWindow();
+    startUpdates();
   });
 
   app.on("window-all-closed", () => app.quit());
