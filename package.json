@@ -1,7 +1,7 @@
 {
   "name": "hawlerai-desktop",
   "productName": "HawlerAI",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "HawlerAI – AI assistant in your own language",
   "author": "HawlerAI",
   "main": "main.js",
@@ -15,6 +15,9 @@
     "productName": "HawlerAI",
     "files": [
       "main.js",
+      "splash.html",
+      "titlebar.html",
+      "offline.html",
       "build/icon.png"
     ],
     "directories": {

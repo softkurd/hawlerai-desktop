@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+    <title>HawlerAI</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; cursor: default; }
+      .card {
+        box-sizing: border-box; height: 100%; border: 1px solid #262b3a; border-radius: 28px;
+        background: radial-gradient(circle at 50% 38%, #231f4d 0%, #11131b 52%, #0d0f14 100%);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: "Segoe UI", system-ui, sans-serif; color: #fff; -webkit-app-region: drag;
+      }
+      svg { filter: drop-shadow(0 0 34px rgba(99, 91, 255, 0.65)); animation: in 0.5s ease-out; }
+      h1 { margin: 26px 0 0; font-size: 38px; font-weight: 600; letter-spacing: -0.5px; }
+      h1 span { background: linear-gradient(90deg, #a5a0ff, #635bff); -webkit-background-clip: text; color: transparent; }
+      .bar { margin-top: 34px; width: 180px; height: 5px; border-radius: 5px; background: #262b3a; overflow: hidden; }
+      .bar i { display: block; width: 40%; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #8b85ff, #635bff); animation: go 1.3s ease-in-out infinite; }
+      @keyframes in { from { opacity: 0; transform: scale(0.9); } }
+      @keyframes go { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <svg width="112" height="112" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8B85FF" />
+            <stop offset="1" stop-color="#4F46E5" />
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#g)" />
+        <path d="M10.5 9v14M21.5 9v14M10.5 16h11" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+        <circle cx="24.5" cy="8" r="2" fill="#fff" opacity="0.85" />
+      </svg>
+      <h1>Hawler<span>AI</span></h1>
+      <div class="bar"><i></i></div>
+    </div>
+  </body>
+</html>

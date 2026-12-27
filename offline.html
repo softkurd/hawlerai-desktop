@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>HawlerAI</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0f14; user-select: none; cursor: default; }
+      body {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 24px;
+        background: radial-gradient(circle at 50% 40%, #1b1838 0%, #0d0f14 55%);
+        font-family: "Segoe UI", system-ui, sans-serif; color: #fff; text-align: center;
+      }
+      .icon { width: 104px; height: 104px; border-radius: 30px; background: #171a23; border: 1px solid #2c3242; color: #a5a0ff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 80px -20px #635bff; }
+      h1 { margin: 32px 0 0; font-size: 32px; font-weight: 600; }
+      p { margin: 14px 0 0; max-width: 440px; font-size: 18px; line-height: 1.6; color: #b4bac8; }
+      a { margin-top: 32px; padding: 15px 34px; border-radius: 14px; background: #635bff; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
+      a:hover { background: #7a73ff; }
+      a:focus-visible { outline: 3px solid #a5a0ff; outline-offset: 3px; }
+      a.busy { opacity: 0.6; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div class="icon">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3l18 18 M8.5 16.4a5 5 0 017 0 M5 12.9a10 10 0 015.2-2.7 M19 12.9a10 10 0 00-2.4-1.7 M2 8.8a15 15 0 014.2-2.6 M22 8.8A15 15 0 0010.7 5 M12 20h.01" />
+      </svg>
+    </div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <a id="again" href="https://hawlerai.com/"></a>
+    <script>
+      const T = {
+        en: ["No internet connection", "Check your internet. HawlerAI opens by itself when the connection is back.", "Try again", "Trying..."],
+        sv: ["Inget internet", "Kontrollera ditt internet. HawlerAI öppnas av sig själv när det fungerar igen.", "Försök igen", "Försöker..."],
+        ar: ["لا يوجد اتصال بالإنترنت", "تحقق من اتصالك بالإنترنت. سيفتح HawlerAI تلقائيًا عند عودة الاتصال.", "حاول مرة أخرى", "جارٍ المحاولة..."],
+        ckb: ["ئینتەرنێت نییە", "ئینتەرنێتەکەت بپشکنە. کاتێک ئینتەرنێت گەڕایەوە HawlerAI خۆی دەکرێتەوە.", "دووبارە هەوڵ بدەوە", "هەوڵ دەدرێت..."],
+      };
+      const lang = new URLSearchParams(location.search).get("lang");
+      const t = T[lang] || T.en;
+      document.documentElement.lang = T[lang] ? lang : "en";
+      document.documentElement.dir = lang === "ar" || lang === "ckb" ? "rtl" : "ltr";
+      document.getElementById("title").textContent = t[0];
+      document.getElementById("text").textContent = t[1];
+      const again = document.getElementById("again");
+      again.textContent = t[2];
+      again.addEventListener("click", () => {
+        again.textContent = t[3];
+        again.classList.add("busy");
+      });
+      again.focus();
+    </script>
+  </body>
+</html>
